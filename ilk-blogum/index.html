@@ -1,0 +1,776 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="HUMOS — Hayatı sevgiyle yazıyorum, yıldızlara bakarak. Sekiz gezegen, sekiz hikâye.">
+<title>HUMOS</title>
+
+<!-- Favicon Eklendi -->
+<link rel="icon" type="image/png" href="favicon.png" sizes="32x32">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@400;500;600;700;800&display=swap">
+<style>
+:root{
+  --bg:#05071a; --panel:rgba(18,22,56,.55); --ink:#eef0fa; --soft:#a8adcd; --mute:#6f7597;
+  --line:rgba(160,170,255,.14); --line-strong:rgba(160,170,255,.28);
+  --violet:#7c5cff; --mint:#7bf0c8; --sun:#ffc76b; --blue:#4aa8ff;
+  --display:"Unbounded","Trebuchet MS",system-ui,sans-serif;
+  --body:"Manrope","Segoe UI",system-ui,-apple-system,Arial,sans-serif;
+  color-scheme:dark;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:6.5rem;-webkit-text-size-adjust:100%}
+body{
+  font-family:var(--body);color:var(--ink);line-height:1.7;overflow-x:hidden;-webkit-font-smoothing:antialiased;
+  background:
+    radial-gradient(70rem 50rem at 88% -10%, #2a1b6e 0%, transparent 55%),
+    radial-gradient(55rem 45rem at -10% 35%, #0d3a4b 0%, transparent 55%),
+    radial-gradient(50rem 40rem at 55% 110%, #1a1150 0%, transparent 60%),
+    var(--bg);
+  background-attachment:fixed;
+}
+body::before{content:"";position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.035;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E");
+  mix-blend-mode:overlay}
+a{color:inherit}img,svg{display:block;max-width:100%}
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--mint);outline-offset:3px;border-radius:6px}
+::selection{background:rgba(124,92,255,.45);color:#fff}
+
+.scrollbar{position:fixed;top:0;left:0;right:0;height:3px;z-index:100;pointer-events:none}
+.scrollbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--mint),var(--violet),var(--sun));box-shadow:0 0 12px rgba(124,92,255,.6)}
+
+#sky{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.wrap{max-width:76rem;margin:0 auto;padding:0 1.5rem;position:relative;z-index:2}
+
+/* NAV */
+.nav{position:fixed;z-index:60;top:calc(env(safe-area-inset-top,0px) + .9rem);left:50%;transform:translateX(-50%);
+  width:min(76rem,calc(100% - 1.5rem));display:flex;align-items:center;justify-content:space-between;gap:1rem;
+  padding:.6rem .6rem .6rem 1.1rem;border:1px solid var(--line);border-radius:999px;
+  background:rgba(10,13,38,.55);backdrop-filter:blur(20px) saturate(140%);-webkit-backdrop-filter:blur(20px) saturate(140%);
+  box-shadow:0 12px 40px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.06);transition:background .3s,border-color .3s}
+.nav.scrolled{background:rgba(10,13,38,.82);border-color:var(--line-strong)}
+.logo{display:flex;align-items:center;gap:.75rem;text-decoration:none}
+/* Logoya resim eklendi */
+.logo-img{width:42px;height:42px;object-fit:cover;border-radius:50%;transition:transform .4s cubic-bezier(.3,1.4,.5,1)}
+.logo:hover .logo-img{transform:rotate(-12deg) scale(1.05)}
+.logo b{font-family:var(--display);font-weight:700;font-size:1.05rem;letter-spacing:.16em;display:block;line-height:1.1}
+.logo small{display:block;font-size:.72rem;color:var(--soft);letter-spacing:.02em;font-style:italic;margin-top:.15rem}
+.links{display:flex;align-items:center;gap:.15rem}
+.links a{text-decoration:none;color:var(--soft);padding:.55rem 1rem;border-radius:999px;font-weight:600;font-size:.9rem;transition:color .2s,background .2s}
+.links a:hover{color:var(--ink);background:rgba(255,255,255,.07)}
+.links a.active{color:var(--ink);background:rgba(124,92,255,.18)}
+.links a.cta{background:linear-gradient(120deg,var(--violet),var(--blue));color:#fff;margin-left:.35rem;box-shadow:0 8px 24px -6px rgba(124,92,255,.6)}
+.links a.cta:hover{filter:brightness(1.12);transform:translateY(-1px)}
+.menu-btn{display:none;background:rgba(255,255,255,.06);border:1px solid var(--line);color:var(--ink);
+  width:42px;height:42px;border-radius:999px;cursor:pointer;align-items:center;justify-content:center}
+.menu-btn svg{width:20px;height:20px}
+
+/* HERO */
+.hero{min-height:100vh;min-height:100svh;padding:8.5rem 0 2rem;display:flex;flex-direction:column;position:relative}
+.hero::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;
+  background:radial-gradient(35rem 35rem at 70% 45%,rgba(124,92,255,.22),transparent 70%);filter:blur(40px);animation:breathe 9s ease-in-out infinite}
+@keyframes breathe{50%{opacity:.55;transform:scale(1.08)}}
+.hero-grid{flex:1;display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:2rem}
+.eyebrow{display:inline-flex;align-items:center;gap:.5rem;font-size:.78rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--mint);padding:.45rem .9rem;border:1px solid rgba(123,240,200,.25);border-radius:999px;background:rgba(123,240,200,.06);margin-bottom:1.5rem}
+.eyebrow .dot{width:6px;height:6px;border-radius:50%;background:var(--mint);box-shadow:0 0 10px var(--mint);animation:pulse 2s infinite}
+@keyframes pulse{50%{opacity:.4;transform:scale(.8)}}
+.hero h1{font-family:var(--display);font-weight:700;font-size:clamp(2.3rem,5.6vw,4.4rem);line-height:1.05;letter-spacing:-.035em;margin-bottom:1.4rem}
+.hero h1 span{background:linear-gradient(100deg,var(--mint) 0%,#a8b9ff 45%,var(--sun) 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;display:inline-block}
+.hero .lede{font-size:1.15rem;color:var(--soft);max-width:30rem;margin-bottom:2.2rem}
+.btns{display:flex;gap:.8rem;flex-wrap:wrap;align-items:center}
+.btn{display:inline-flex;align-items:center;gap:.5rem;text-decoration:none;font-weight:700;font-size:.98rem;padding:.95rem 1.7rem;border-radius:999px;border:0;cursor:pointer;transition:transform .2s cubic-bezier(.3,1.4,.5,1),box-shadow .25s,filter .2s;font-family:inherit}
+.btn svg{width:18px;height:18px;transition:transform .2s}
+.btn.main{background:linear-gradient(120deg,var(--violet),var(--blue));color:#fff;box-shadow:0 14px 32px -10px rgba(124,92,255,.7),inset 0 1px 0 rgba(255,255,255,.2)}
+.btn.main:hover{transform:translateY(-3px);box-shadow:0 20px 40px -10px rgba(124,92,255,.8)}
+.btn.main:hover svg{transform:translateX(3px)}
+.btn.ghost{border:1px solid var(--line-strong);background:rgba(255,255,255,.04);color:var(--ink)}
+.btn.ghost:hover{transform:translateY(-3px);background:rgba(255,255,255,.08);border-color:var(--mint)}
+.art{position:relative;display:grid;place-items:center;min-height:32rem}
+
+/* HERO GÖRSEL AYARLARI BURADA */
+.art img{
+  width: min(100%, 36rem);
+  height: auto;
+  animation: float 10s ease-in-out infinite;
+  filter: drop-shadow(0 20px 40px rgba(124,92,255,.4)); 
+}
+@keyframes float{50%{transform:translateY(-18px)}}
+
+/* MARQUEE */
+.hero-marquee{margin-top:auto;padding-top:2.5rem;overflow:hidden;position:relative;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);
+  mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.marquee-track{display:flex;gap:1.25rem;width:max-content;animation:marquee 45s linear infinite;will-change:transform}
+.hero-marquee:hover .marquee-track{animation-play-state:paused}
+@keyframes marquee{to{transform:translateX(-50%)}}
+.marquee-card{flex:0 0 auto;min-width:280px;max-width:340px;padding:1.1rem 1.4rem;border:1px solid var(--line);border-radius:1.1rem;
+  background:var(--panel);backdrop-filter:blur(10px);text-decoration:none;display:flex;flex-direction:column;gap:.4rem;
+  transition:transform .25s,border-color .25s,background .25s}
+.marquee-card:hover{transform:translateY(-4px);border-color:rgba(123,240,200,.5);background:rgba(18,22,56,.75)}
+.marquee-card .meta{display:flex;align-items:center;gap:.6rem;font-size:.72rem;font-weight:700;letter-spacing:.05em}
+.marquee-card time{color:var(--mint)}
+.marquee-card .tag{color:var(--soft);padding:.15rem .5rem;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid var(--line);font-size:.66rem;letter-spacing:.1em;text-transform:uppercase}
+.marquee-card h4{font-family:var(--display);font-weight:500;font-size:1rem;line-height:1.3;color:var(--ink)}
+.marquee-card p{font-size:.85rem;color:var(--soft);line-height:1.45}
+
+/* SECTION HEADING */
+h2{font-family:var(--display);font-weight:700;font-size:clamp(1.7rem,3.6vw,2.5rem);letter-spacing:-.025em;line-height:1.15;margin-bottom:.9rem}
+.section-sub{color:var(--soft);max-width:36rem;margin-bottom:2.8rem;font-size:1.05rem}
+
+/* ===== GALAKSİ (descent) ===== */
+#galaksi{position:relative;z-index:2;height:600vh}
+.descent-stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.descent-head{position:absolute;top:calc(env(safe-area-inset-top,0px) + 6rem);left:0;right:0;text-align:center;z-index:5;pointer-events:none}
+.descent-head h2{margin-bottom:.5rem}
+.descent-head p{color:var(--soft);max-width:26rem;margin:0 auto}
+.planet-axis{position:relative;display:flex;flex-direction:column;align-items:center;gap:2vh;z-index:2;margin-top:4rem}
+.axis-line{position:absolute;left:50%;top:-8vh;bottom:-8vh;width:2px;transform:translateX(-50%);
+  background:linear-gradient(to bottom,transparent,rgba(123,240,200,.5) 20%,rgba(124,92,255,.5) 80%,transparent);
+  z-index:1;clip-path:inset(0 0 100% 0);will-change:clip-path}
+.p-item{--base:min(9vh,90px);width:calc(var(--base) * var(--k,1));height:calc(var(--base) * var(--k,1));
+  border-radius:50%;background:var(--bgc);box-shadow:0 0 4vh var(--glow),inset -4px -5px 20px rgba(0,0,0,.5),inset 2px 3px 10px rgba(255,255,255,.1);
+  position:relative;z-index:2;opacity:0;transform:translateY(-80vh) scale(.4);will-change:transform,opacity;
+  transition:none}
+.p-item::after{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 30% 26%,transparent 32%,rgba(2,3,18,.75) 100%)}
+.p-item.ring::before{content:"";position:absolute;left:-55%;right:-55%;top:32%;bottom:32%;border-radius:50%;
+  border:clamp(2px,.4vh,4px) solid rgba(232,212,154,.7);transform:rotate(-18deg);pointer-events:none;z-index:3;
+  box-shadow:0 0 2vh rgba(232,212,154,.3)}
+.p-label{position:absolute;left:calc(100% + 1.5rem);top:50%;transform:translate(-6px,-50%);opacity:0;
+  transition:opacity .4s .1s,transform .4s .1s;white-space:nowrap;text-align:left;pointer-events:none}
+.p-item.landed .p-label{opacity:1;transform:translate(0,-50%)}
+.p-label b{display:block;font-family:var(--display);font-weight:600;font-size:clamp(.85rem,1.4vh,1.05rem);color:var(--ink)}
+.p-label small{display:block;font-size:clamp(.7rem,1.1vh,.82rem);color:var(--mint);font-weight:700;letter-spacing:.1em;text-transform:uppercase;margin-top:.1rem}
+.p-item:nth-child(odd) .p-label{left:auto;right:calc(100% + 1.5rem);text-align:right;transform:translate(6px,-50%)}
+.p-item:nth-child(odd).landed .p-label{transform:translate(0,-50%)}
+
+/* ===== BLOG (horizontal stations) ===== */
+#blog{position:relative;z-index:2;height:700vh}
+.blog-stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:flex;flex-direction:column;justify-content:center}
+.blog-head{position:absolute;top:calc(env(safe-area-inset-top,0px) + 6rem);left:0;right:0;text-align:center;z-index:5;pointer-events:none}
+.blog-head h2{margin-bottom:.5rem}
+.blog-head p{color:var(--soft);max-width:28rem;margin:0 auto}
+.blog-track{display:flex;height:100vh;align-items:center;will-change:transform;padding-top:6rem}
+.station{flex:0 0 100vw;min-height:80vh;display:flex;align-items:center;justify-content:center;
+  padding:0 clamp(1.5rem,5vw,5rem);gap:clamp(2rem,4vw,4rem)}
+.station-planet-wrap{flex:0 0 auto;position:relative;width:clamp(180px,32vmin,340px);aspect-ratio:1}
+.station-planet{position:absolute;inset:0;border-radius:50%;background:var(--bgc);
+  box-shadow:0 0 8vmin var(--glow),inset -20px -25px 60px rgba(0,0,0,.5),inset 12px 15px 40px rgba(255,255,255,.08);
+  opacity:.55;transform:scale(.85);transition:opacity .6s cubic-bezier(.3,1,.4,1),transform .6s cubic-bezier(.3,1,.4,1)}
+.station-planet::after{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 30% 26%,transparent 32%,rgba(2,3,18,.78) 100%)}
+.station-planet-wrap.ring .station-planet::before{content:"";position:absolute;left:-60%;right:-60%;top:30%;bottom:30%;border-radius:50%;
+  border:clamp(.5rem,1.4vmin,1.05rem) solid rgba(232,212,154,.7);transform:rotate(-18deg);
+  box-shadow:0 0 2rem rgba(232,212,154,.28);clip-path:inset(0 0 0 50%);z-index:2}
+.station-planet-wrap.ring::before{content:"";position:absolute;left:-60%;right:-60%;top:30%;bottom:30%;border-radius:50%;
+  border:clamp(.5rem,1.4vmin,1.05rem) solid rgba(232,212,154,.55);transform:rotate(-18deg);z-index:0;
+  box-shadow:0 0 2rem rgba(232,212,154,.2);clip-path:inset(50% 0 0 0)}
+.planet-name{position:absolute;bottom:-2.2rem;left:50%;transform:translateX(-50%);
+  font-family:var(--display);font-weight:500;font-size:.85rem;letter-spacing:.2em;text-transform:uppercase;color:var(--soft);white-space:nowrap}
+.station.in .station-planet{opacity:1;transform:scale(1)}
+
+.station-content{flex:1;max-width:34rem;opacity:0;transform:translateY(30px);transition:opacity .7s cubic-bezier(.2,.8,.2,1),transform .7s cubic-bezier(.2,.8,.2,1)}
+.station.in .station-content{opacity:1;transform:none}
+.station:nth-child(even) .station-planet-wrap{order:2}
+.station:nth-child(even) .station-content{order:1;text-align:right}
+.station:nth-child(even) .station-posts{align-items:flex-end}
+.cat-label{display:inline-flex;align-items:center;gap:.6rem;font-size:.78rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--mint);margin-bottom:1rem}
+.cat-label b{font-family:var(--display);font-weight:700;font-size:.9rem;color:var(--ink);padding:.15rem .55rem;border-radius:6px;background:rgba(124,92,255,.18);border:1px solid var(--line)}
+.station-content h3{font-family:var(--display);font-weight:600;font-size:clamp(1.6rem,3vw,2.4rem);line-height:1.15;letter-spacing:-.02em;margin-bottom:.7rem}
+.station-content .desc{color:var(--soft);font-size:1rem;line-height:1.6;margin-bottom:1.6rem;max-width:32rem}
+.station:nth-child(even) .station-content .desc{margin-left:auto}
+.station-posts{display:flex;flex-direction:column;gap:.7rem;max-width:32rem}
+.mini-post{display:flex;flex-direction:column;gap:.25rem;padding:1rem 1.2rem;border:1px solid var(--line);border-radius:1rem;
+  background:rgba(18,22,56,.4);text-decoration:none;transition:transform .2s,border-color .2s,background .2s;max-width:100%;width:100%}
+.mini-post:hover{transform:translateX(4px);border-color:rgba(123,240,200,.4);background:rgba(18,22,56,.7)}
+.station:nth-child(even) .mini-post:hover{transform:translateX(-4px)}
+.mini-date{font-size:.72rem;font-weight:700;color:var(--mint);letter-spacing:.04em}
+.mini-title{font-family:var(--display);font-weight:500;font-size:1rem;line-height:1.35;color:var(--ink)}
+.blog-prog{position:absolute;z-index:5;left:1.5rem;right:1.5rem;bottom:calc(env(safe-area-inset-bottom,0px) + 1.75rem);
+  height:3px;border-radius:3px;background:var(--line);max-width:76rem;margin:0 auto;overflow:hidden}
+.blog-prog i{display:block;height:100%;border-radius:3px;background:linear-gradient(90deg,var(--mint),var(--violet));transform-origin:0 50%;transform:scaleX(0)}
+
+/* ===== OTHER SECTIONS ===== */
+.block{padding:6rem 0;position:relative;z-index:2}
+.about{display:grid;grid-template-columns:1.15fr .85fr;gap:3.5rem;align-items:center}
+.about p{color:var(--soft);font-size:1.1rem;margin-bottom:1.1rem;max-width:34rem;line-height:1.7}
+.about p strong{color:var(--ink);font-weight:700}
+.about-visual{position:relative;padding:2rem;border:1px solid var(--line);border-radius:1.5rem;background:var(--panel);backdrop-filter:blur(10px)}
+.about-visual::before{content:"";position:absolute;inset:-1px;border-radius:inherit;z-index:-1;background:linear-gradient(135deg,rgba(123,240,200,.3),transparent 40%,rgba(124,92,255,.3));filter:blur(30px);opacity:.5}
+.signature{font-family:var(--display);font-weight:500;font-size:1.4rem;letter-spacing:-.01em;color:var(--ink);margin-top:1.5rem}
+.signature small{display:block;font-family:var(--body);font-weight:500;font-size:.78rem;color:var(--mute);letter-spacing:.2em;text-transform:uppercase;margin-top:.4rem}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:start}
+.panel{padding:2.25rem;border:1px solid var(--line);border-radius:1.5rem;background:var(--panel);backdrop-filter:blur(14px);box-shadow:0 30px 60px -30px rgba(0,0,0,.6);position:relative;overflow:hidden}
+.panel::before{content:"";position:absolute;top:-50%;right:-30%;width:70%;height:70%;background:radial-gradient(circle,rgba(124,92,255,.25),transparent 70%);filter:blur(40px);pointer-events:none}
+.contact-info h2{margin-bottom:1rem}
+.contact-info p{color:var(--soft);margin-bottom:1.5rem;max-width:28rem;line-height:1.7}
+.contact-list{list-style:none;display:grid;gap:.9rem}
+.contact-list li{display:flex;align-items:center;gap:.8rem;color:var(--soft);font-size:.98rem}
+.contact-list svg{width:18px;height:18px;color:var(--mint);flex:none}
+form{display:grid;gap:1.1rem;position:relative;z-index:1}
+.field{position:relative}
+.field input,.field textarea{font:inherit;color:var(--ink);background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:.9rem;padding:1.35rem 1rem .55rem;width:100%;transition:border-color .2s,background .2s,box-shadow .2s}
+.field textarea{min-height:8rem;resize:vertical;padding-top:1.5rem}
+.field label{position:absolute;left:1rem;top:1rem;font-size:.92rem;color:var(--mute);pointer-events:none;transition:all .2s cubic-bezier(.3,1,.4,1)}
+.field input:focus,.field textarea:focus{outline:none;border-color:var(--violet);background:rgba(124,92,255,.08);box-shadow:0 0 0 4px rgba(124,92,255,.15)}
+.field input:focus+label,.field textarea:focus+label,.field input:not(:placeholder-shown)+label,.field textarea:not(:placeholder-shown)+label{top:.4rem;font-size:.72rem;color:var(--mint);letter-spacing:.05em;text-transform:uppercase;font-weight:700}
+form button{font:inherit;font-weight:700;border:0;border-radius:999px;padding:.95rem 1.8rem;cursor:pointer;justify-self:start;
+  background:linear-gradient(120deg,var(--violet),var(--blue));color:#fff;box-shadow:0 14px 30px -10px rgba(124,92,255,.7);
+  transition:transform .2s,filter .2s;display:inline-flex;align-items:center;gap:.5rem}
+form button:hover{transform:translateY(-2px);filter:brightness(1.1)}
+.ok{display:none;padding:1.25rem;border-radius:1rem;background:rgba(123,240,200,.1);border:1px solid rgba(123,240,200,.35);color:var(--mint);font-weight:700;text-align:center;animation:pop .4s cubic-bezier(.3,1.4,.5,1)}
+@keyframes pop{from{opacity:0;transform:scale(.95)}to{opacity:1;transform:scale(1)}}
+
+footer{position:relative;z-index:2;border-top:1px solid var(--line);padding:2.5rem 1.5rem calc(2.5rem + env(safe-area-inset-bottom,0px));color:var(--soft);font-size:.9rem}
+.footer-inner{max-width:76rem;margin:0 auto;display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap}
+.footer-inner a{text-decoration:none;color:var(--soft);transition:color .2s}
+.footer-inner a:hover{color:var(--mint)}
+
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .8s cubic-bezier(.2,.8,.2,1),transform .8s cubic-bezier(.2,.8,.2,1)}
+.reveal.in{opacity:1;transform:none}
+
+/* RESPONSIVE */
+@media (max-width:60rem){
+  .hero-grid{grid-template-columns:1fr}
+  .art{order:-1;min-height:auto}
+  .art img{width:min(72%,18rem)}
+  .about,.contact-grid{grid-template-columns:1fr;gap:2.5rem}
+  .station{flex-direction:column;gap:2rem;padding:0 1.5rem;min-height:auto;justify-content:center;padding-top:8rem}
+  .station-planet-wrap{width:clamp(120px,26vmin,180px)}
+  .station:nth-child(even) .station-planet-wrap{order:0}
+  .station:nth-child(even) .station-content{order:1;text-align:left}
+  .station:nth-child(even) .station-posts{align-items:flex-start}
+  .planet-name{bottom:-1.6rem;font-size:.72rem}
+  .station-content h3{font-size:clamp(1.3rem,5vw,1.8rem)}
+  .descent-head h2{font-size:1.5rem}
+  .p-label b{font-size:.72rem}
+  .p-label small{font-size:.62rem}
+}
+@media (max-width:52rem){
+  .links{display:none}
+  .menu-btn{display:flex}
+  .nav{padding:.5rem .5rem .5rem 1rem}
+  .logo small{display:none}
+  .nav.open .links{display:flex;flex-direction:column;align-items:stretch;position:absolute;top:calc(100% + .6rem);left:0;right:0;background:rgba(10,13,38,.95);backdrop-filter:blur(20px);border:1px solid var(--line-strong);border-radius:1.5rem;padding:.75rem;gap:.25rem;box-shadow:0 25px 50px -15px rgba(0,0,0,.7)}
+  .links a{padding:.85rem 1rem;font-size:.95rem}
+  .links a.cta{margin-left:0;margin-top:.25rem;text-align:center}
+  .block{padding:4.5rem 0}
+  .marquee-card{min-width:240px;padding:.9rem 1.1rem}
+  .marquee-card h4{font-size:.92rem}
+  .marquee-card p{display:none}
+  .panel{padding:1.75rem}
+  .planet-axis{gap:1.2vh;margin-top:3rem}
+  .p-item{--base:min(7vh,60px)}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms!important;transition-duration:.001ms!important;scroll-behavior:auto!important}
+  .reveal{opacity:1;transform:none}
+  .marquee-track{animation:none}
+}
+</style>
+</head>
+<body>
+
+<div class="scrollbar" aria-hidden="true"><i></i></div>
+<canvas id="sky" aria-hidden="true"></canvas>
+
+<nav class="nav" id="nav" aria-label="Ana menü">
+  <a class="logo" href="#home" aria-label="HUMOS ana sayfa">
+    <img src="humos-logo.png" alt="HUMOS Logosu" class="logo-img">
+    <span><b>HUMOS</b><small>Hayat Sevgi İle</small></span>
+  </a>
+  <div class="links" id="links">
+    <a href="#home" class="active">Ana Sayfa</a>
+    <a href="#galaksi">Galaksi</a>
+    <a href="#blog">Kategoriler</a>
+    <a href="#about">Hakkımda</a>
+    <a class="cta" href="#contact">İletişim</a>
+  </div>
+  <button class="menu-btn" id="menuBtn" aria-label="Menüyü aç" aria-expanded="false">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+  </button>
+</nav>
+
+<main>
+  <!-- HERO -->
+  <section class="wrap hero" id="home">
+    <div class="hero-grid">
+      <div class="reveal">
+        <span class="eyebrow"><span class="dot"></span>Yazan &amp; hayal eden</span>
+        <h1>Hayatı sevgiyle yazıyorum, <span>yıldızlara bakarak.</span></h1>
+        <p class="lede">HUMOS, düşündüklerimi ve gördüklerimi paylaştığım küçük bir gezegen. Uğra, bir yazı oku, gökyüzüne bak.</p>
+        <div class="btns">
+          <a class="btn main" href="#blog">Yazılara git
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+          <a class="btn ghost" href="#galaksi">Galaksiyi gör</a>
+        </div>
+      </div>
+      
+      <!-- BURADAKİ FAZLA DIV'LER TEMİZLENDİ -->
+      <div class="art reveal" aria-hidden="true">
+        <img src="humos-nav.png" alt="HUMOS Logosu" class="hero-img">
+        <div style="position:absolute;
+        top: 0;
+        left:0;
+        right:0;
+        bottom:0;
+        background:radial-gradient(circle at 70% 45%,rgba(124,92,255,.22),transparent 70%);filter:blur(40px);">
+
+        </div>
+      </div>
+    </div>
+
+    <!-- MARQUEE -->
+    <div class="hero-marquee reveal" aria-label="Son yazılar">
+      <div class="marquee-track" id="marqueeTrack">
+        <a class="marquee-card" href="#blog">
+          <div class="meta"><time datetime="2026-12-01">1 Aralık 2026</time><span class="tag">Deneme</span></div>
+          <h4>Üşengeçliğin savunması</h4>
+          <p>Her şeyi hemen yapmamak neden bazen en iyi plan olabilir?</p>
+        </a>
+        <a class="marquee-card" href="#blog">
+          <div class="meta"><time datetime="2026-11-22">22 Kasım 2026</time><span class="tag">Notlar</span></div>
+          <h4>Bir blog açmak için gereken tek şey</h4>
+          <p>İlk yazıyı yayınlama cesareti.</p>
+        </a>
+        <a class="marquee-card" href="#blog">
+          <div class="meta"><time datetime="2026-11-10">10 Kasım 2026</time><span class="tag">Gözlem</span></div>
+          <h4>Sabah yürüyüşlerinde duyduklarım</h4>
+          <p>Kulaklıksız yürümek üzerine notlar.</p>
+        </a>
+        <a class="marquee-card" href="#blog">
+          <div class="meta"><time datetime="2026-11-04">4 Aralık 2026</time><span class="tag">Günlük</span></div>
+          <h4>Sıradan bir salı</h4>
+          <p>Hiçbir şeyin özel olmadığı ama yine de güzel olan bir gün.</p>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALAKSİ: descent -->
+  <section id="galaksi" aria-label="HUMOS galaksisi — gezegenler diziliyor">
+    <div class="descent-stage">
+      <div class="descent-head">
+        <h2>HUMOS galaksisi</h2>
+        <p>Aşağı kaydır — her gezegen bir kategori. Sırayla dizilsinler.</p>
+      </div>
+
+      <div class="planet-axis" id="planetAxis">
+        <div class="axis-line" id="axisLine" aria-hidden="true"></div>
+
+        <div class="p-item" data-name="Jüpiter" data-cat="Denemeler" style="--k:1;--glow:rgba(217,180,138,.5);--bgc:radial-gradient(circle at 40% 35%,#f0d6b0,#d9b48a 60%,#9a6a45)">
+          <div class="p-label"><b>Jüpiter</b><small>Denemeler</small></div>
+        </div>
+        <div class="p-item ring" data-name="Satürn" data-cat="Notlar" style="--k:.86;--glow:rgba(232,212,154,.45);--bgc:radial-gradient(circle at 40% 35%,#f4e6b8,#e0c98a 60%,#a78b4e)">
+          <div class="p-label"><b>Satürn</b><small>Notlar</small></div>
+        </div>
+        <div class="p-item" data-name="Uranüs" data-cat="Gözlemler" style="--k:.6;--glow:rgba(120,220,225,.5);--bgc:radial-gradient(circle at 40% 35%,#d4fbfb,#8fdede 60%,#3b8f9c)">
+          <div class="p-label"><b>Uranüs</b><small>Gözlemler</small></div>
+        </div>
+        <div class="p-item" data-name="Neptün" data-cat="Gezi" style="--k:.57;--glow:rgba(80,110,240,.55);--bgc:radial-gradient(circle at 40% 35%,#8fa8ff,#4d6fe0 60%,#1b2a7a)">
+          <div class="p-label"><b>Neptün</b><small>Gezi</small></div>
+        </div>
+        <div class="p-item" data-name="Dünya" data-cat="Günlük" style="--k:.4;--glow:rgba(90,160,255,.55);--bgc:radial-gradient(circle at 32% 62%,#4caf6a 0 12%,transparent 13%),radial-gradient(circle at 66% 38%,#4caf6a 0 15%,transparent 16%),radial-gradient(circle at 40% 35%,#7cc0ff,#2a62c0 60%,#10285f)">
+          <div class="p-label"><b>Dünya</b><small>Günlük</small></div>
+        </div>
+        <div class="p-item" data-name="Venüs" data-cat="Sevgi" style="--k:.38;--glow:rgba(255,200,120,.45);--bgc:radial-gradient(circle at 40% 35%,#fbe6b8,#e6c98f 60%,#a8793f)">
+          <div class="p-label"><b>Venüs</b><small>Sevgi</small></div>
+        </div>
+        <div class="p-item" data-name="Mars" data-cat="Merak" style="--k:.28;--glow:rgba(220,100,70,.5);--bgc:radial-gradient(circle at 50% 8%,#fff 0 10%,transparent 11%),radial-gradient(circle at 40% 35%,#ec8a6a,#c4573a 60%,#6b2415)">
+          <div class="p-label"><b>Mars</b><small>Merak</small></div>
+        </div>
+        <div class="p-item" data-name="Merkür" data-cat="Kısa Notlar" style="--k:.22;--glow:rgba(190,180,170,.4);--bgc:radial-gradient(circle at 30% 40%,rgba(0,0,0,.18) 0 8%,transparent 9%),radial-gradient(circle at 65% 65%,rgba(0,0,0,.18) 0 11%,transparent 12%),radial-gradient(circle at 40% 35%,#cfc8bf,#a39b92 60%,#575049)">
+          <div class="p-label"><b>Merkür</b><small>Kısa Notlar</small></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BLOG: horizontal stations -->
+  <section id="blog" aria-label="Kategoriler">
+    <div class="blog-stage">
+      <div class="blog-head">
+        <h2>Sekiz gezegen, sekiz hikâye</h2>
+        <p>Her gezegen bir kategori. Ortaya gelince yazıları açılır.</p>
+      </div>
+
+      <div class="blog-track" id="blogTrack">
+        <!-- 1 JÜPİTER -->
+        <article class="station">
+          <div class="station-planet-wrap">
+            <div class="station-planet" style="--bgc:repeating-linear-gradient(180deg,rgba(150,90,50,.4) 0 7%,rgba(255,235,210,.18) 7% 14%,rgba(180,110,70,.35) 14% 20%),radial-gradient(circle at 40% 35%,#f0d6b0,#d9b48a 60%,#9a6a45);--glow:rgba(217,180,138,.4)"></div>
+            <span class="planet-name">Jüpiter</span>
+          </div>
+          <div class="station-content">
+            <span class="cat-label"><b>01</b> Denemeler</span>
+            <h3>Uzun uzun düşünceler.</h3>
+            <p class="desc">En büyük gezegen, en büyük fikirler. Aklıma takılanı, üzerine uzun uzun eğildiğim konular burada.</p>
+            <div class="station-posts">
+              <a class="mini-post" href="#blog"><span class="mini-date">1 Aralık 2026</span><span class="mini-title">Üşengeçliğin savunması</span></a>
+              <a class="mini-post" href="#blog"><span class="mini-date">22 Kasım 2026</span><span class="mini-title">Bir blog açmak için gereken tek şey</span></a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 2 SATÜRN -->
+        <article class="station">
+          <div class="station-planet-wrap ring">
+            <div class="station-planet" style="--bgc:repeating-linear-gradient(180deg,rgba(150,120,60,.3) 0 9%,rgba(255,245,215,.2) 9% 17%),radial-gradient(circle at 40% 35%,#f4e6b8,#e0c98a 60%,#a78b4e);--glow:rgba(232,212,154,.35)"></div>
+            <span class="planet-name">Satürn</span>
+          </div>
+          <div class="station-content">
+            <span class="cat-label"><b>02</b> Notlar</span>
+            <h3>Kısa kısa, kenar notları.</h3>
+            <p class="desc">Halkalar gibi birbirine tutunmuş kısa notlar. Gün içinde aklıma gelenleri buraya iliştiriyorum.</p>
+            <div class="station-posts">
+              <a class="mini-post" href="#blog"><span class="mini-date">10 Kasım 2026</span><span class="mini-title">Sabah yürüyüşlerinde duyduklarım</span></a>
+              <a class="mini-post" href="#blog"><span class="mini-date">3 Kasım 2026</span><span class="mini-title">Okuduğum bir cümlenin peşinden</span></a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 3 URANÜS -->
+        <article class="station">
+          <div class="station-planet-wrap">
+            <div class="station-planet" style="--bgc:radial-gradient(circle at 40% 35%,#d4fbfb,#8fdede 60%,#3b8f9c);--glow:rgba(120,220,225,.4)"></div>
+            <span class="planet-name">Uranüs</span>
+          </div>
+          <div class="station-content">
+            <span class="cat-label"><b>03</b> Gözlemler</span>
+            <h3>Yan yatmış bir bakış.</h3>
+            <p class="desc">Herkesin baktığı yere başka bir açıdan bakmak. Küçük anların, sessiz detayların peşinde.</p>
+            <div class="station-posts">
+              <a class="mini-post" href="#blog"><span class="mini-date">28 Ekim 2026</span><span class="mini-title">Şehirde gökyüzü arayışı</span></a>
+              <a class="mini-post" href="#blog"><span class="mini-date">15 Ekim 2026</span><span class="mini-title">Kışın ilk soğuk sabahı</span></a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 4 NEPTÜN -->
+        <article class="station">
+          <div class="station-planet-wrap">
+            <div class="station-planet" style="--bgc:radial-gradient(circle at 40% 35%,#8fa8ff,#4d6fe0 60%,#1b2a7a);--glow:rgba(80,110,240,.5)"></div>
+            <span class="planet-name">Neptün</span>
+          </div>
+          <div class="station-content">
+            <span class="cat-label"><b>04</b> Gezi</span>
+            <h3>Yollar, haritalar, kaçamaklar.</h3>
+            <p class="desc">Rüzgârın en hızlı estiği yerde bile bir yön vardır. Gördüğüm yerler, yürüdüğüm sokaklar.</p>
+            <div class="station-posts">
+              <a class="mini-post" href="#blog"><span class="mini-date">8 Eylül 2026</span><span class="mini-title">Bir günlük kaçamak</span></a>
+              <a class="mini-post" href="#blog"><span class="mini-date">25 Ağustos 2026</span><span class="mini-title">Haritaya bakmadan yürümek</span></a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 5 DÜNYA -->
+        <article class="station">
+          <div class="station-planet-wrap">
+            <div class="station-planet" style="--bgc:radial-gradient(circle at 32% 62%,#4caf6a 0 12%,transparent 13%),radial-gradient(circle at 66% 38%,#4caf6a 0 15%,transparent 16%),radial-gradient(circle at 40% 35%,#7cc0ff,#2a62c0 60%,#10285f);--glow:rgba(90,160,255,.5)"></div>
+            <span class="planet-name">Dünya</span>
+          </div>
+          <div class="station-content">
+            <span class="cat-label"><b>05</b> Günlük</span>
+            <h3>Evimizde geçen günler.</h3>
+            <p class="desc">Yazdıklarımı yazdığım yer. Sıradan günlerin içinden sıyrılan küçük anlar.</p>
+            <div class="station-posts">
+              <a class="mini-post" href="#blog"><span class="mini-date">4 Aralık 2026</span><span class="mini-title">Sıradan bir salı</span></a>
+              <a class="mini-post" href="#blog"><span class="mini-date">18 Kasım 2026</span><span class="mini-title">Erken uyanmanın huzuru</span></a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 6 VENÜS -->
+        <article class="station">
+          <div class="station-planet-wrap">
+            <div class="station-planet" style="--bgc:repeating-linear-gradient(160deg,rgba(255,255,255,.2) 0 8%,transparent 8% 16%),radial-gradient(circle at 40% 35%,#fbe6b8,#e6c98f 60%,#a8793f);--glow:rgba(255,200,120,.4)"></div>
+            <span class="planet-name">Venüs</span>
+          </div>
+          <div class="station-content">
+            <span class="cat-label"><b>06</b> Sevgi</span>
+            <h3>Parlak, sıcak, biraz yalnız.</h3>
+            <p class="desc">Sevgi üzerine düşündüklerim, insanlarla kurduğum köprüler, kalbimde kalan cümleler.</p>
+            <div class="station-posts">
+              <a class="mini-post" href="#blog"><span class="mini-date">12 Kasım 2026</span><span class="mini-title">Bir fincan kahve boyu sohbet</span></a>
+              <a class="mini-post" href="#blog"><span class="mini-date">1 Kasım 2026</span><span class="mini-title">Anlatınca hafifleyenler</span></a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 7 MARS -->
+        <article class="station">
+          <div class="station-planet-wrap">
+            <div class="station-planet" style="--bgc:radial-gradient(circle at 50% 8%,#fff 0 10%,transparent 11%),radial-gradient(circle at 40% 35%,#ec8a6a,#c4573a 60%,#6b2415);--glow:rgba(220,100,70,.5)"></div>
+            <span class="planet-name">Mars</span>
+          </div>
+          <div class="station-content">
+            <span class="cat-label"><b>07</b> Merak</span>
+            <h3>Kırmızı bir merak.</h3>
+            <p class="desc">Neden? Nasıl? Ya öyle olsaydı? Kafamı kurcalayan sorular ve peşinden gittiğim cevaplar.</p>
+            <div class="station-posts">
+              <a class="mini-post" href="#blog"><span class="mini-date">20 Ekim 2026</span><span class="mini-title">Neden hâlâ defter kullanıyorum?</span></a>
+              <a class="mini-post" href="#blog"><span class="mini-date">5 Ekim 2026</span><span class="mini-title">Yıldızlara bakmak üzerine</span></a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 8 MERKÜR -->
+        <article class="station">
+          <div class="station-planet-wrap">
+            <div class="station-planet" style="--bgc:radial-gradient(circle at 30% 40%,rgba(0,0,0,.18) 0 8%,transparent 9%),radial-gradient(circle at 65% 65%,rgba(0,0,0,.18) 0 11%,transparent 12%),radial-gradient(circle at 40% 35%,#cfc8bf,#a39b92 60%,#575049);--glow:rgba(190,180,170,.35)"></div>
+            <span class="planet-name">Merkür</span>
+          </div>
+          <div class="station-content">
+            <span class="cat-label"><b>08</b> Kısa Notlar</span>
+            <h3>Küçük ama sık.</h3>
+            <p class="desc">En küçüğü, en yakını. Tek cümlelik notlar, üç kelimelik mutluluklar, anlık izlenimler.</p>
+            <div class="station-posts">
+              <a class="mini-post" href="#blog"><span class="mini-date">29 Kasım 2026</span><span class="mini-title">Üç cümlelik mutluluklar</span></a>
+              <a class="mini-post" href="#blog"><span class="mini-date">17 Kasım 2026</span><span class="mini-title">Kısa bir pazartesi</span></a>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <div class="blog-prog" aria-hidden="true"><i id="blogBar"></i></div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="block" id="about">
+    <div class="wrap about">
+      <div class="reveal">
+        <span class="eyebrow"><span class="dot"></span>Hakkımda</span>
+        <h2>Merhaba, ben HUMOS'u yazan kişiyim.</h2>
+        <p>Yazmayı seviyorum, çünkü düşünceler kafamda dağınık dururken kâğıda dökülünce şekil alıyor.</p>
+        <p>Bu galakside her gezegen bir duyguya, bir konuya karşılık geliyor. <strong>Bir cümle, bir his, bir fotoğraf</strong> — hepsi burada yer bulabilir.</p>
+        <div class="signature">HUMOS<small>Hayat Sevgi İle</small></div>
+      </div>
+      <div class="about-visual reveal">
+        <svg viewBox="0 0 400 280" role="img" aria-label="H harfi şeklinde bir takımyıldız">
+          <defs>
+            <radialGradient id="starGlow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#ffc76b" stop-opacity=".9"/><stop offset="1" stop-color="#ffc76b" stop-opacity="0"/></radialGradient>
+          </defs>
+          <g stroke="rgba(123,240,200,.5)" stroke-width="1.5" fill="none"><path d="M110 60L120 140L105 220M290 55L280 135L295 225M120 140L280 135"/></g>
+          <g><circle cx="120" cy="140" r="22" fill="url(#starGlow)"/><circle cx="280" cy="135" r="22" fill="url(#starGlow)"/></g>
+          <g fill="#fff">
+            <circle cx="110" cy="60" r="5"/><circle cx="120" cy="140" r="6" fill="#ffc76b"/>
+            <circle cx="105" cy="220" r="4"/><circle cx="290" cy="55" r="4"/>
+            <circle cx="280" cy="135" r="6" fill="#ffc76b"/><circle cx="295" cy="225" r="5"/>
+            <circle cx="200" cy="138" r="3"/><circle cx="60" cy="110" r="1.5"/>
+            <circle cx="350" cy="90" r="1.5"/><circle cx="340" cy="210" r="1.5"/><circle cx="50" cy="230" r="1.5"/>
+          </g>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="block" id="contact">
+    <div class="wrap contact-grid">
+      <div class="contact-info reveal">
+        <span class="eyebrow"><span class="dot"></span>İletişim</span>
+        <h2>Bir merhaba bırak.</h2>
+        <p>Soru, öneri ya da sadece "selam" — hepsi değerli. En kısa sürede dönüş yaparım.</p>
+        <ul class="contact-list">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><path d="M22 6l-10 7L2 6"/></svg>merhaba@humos.space</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 010 20 15.3 15.3 0 010-20z"/></svg>İstanbul · Dünya</li>
+        </ul>
+      </div>
+      <div class="panel reveal">
+        <form id="cf" novalidate>
+          <div class="field"><input type="text" id="name" placeholder=" " required><label for="name">Adın</label></div>
+          <div class="field"><input type="email" id="mail" placeholder=" " required><label for="mail">E-posta adresin</label></div>
+          <div class="field"><textarea id="msg" placeholder=" " required></textarea><label for="msg">Mesajın</label></div>
+          <button type="submit">Gönder
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4z"/></svg>
+          </button>
+        </form>
+        <p class="ok" id="ok" role="status">✦ Mesajın alındı, teşekkürler!</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="footer-inner">
+    <span>© 2026 HUMOS · Hayat Sevgi İle</span>
+    <a href="#home">Başa dön ↑</a>
+  </div>
+</footer>
+
+<script>
+/* ===== STARFIELD ===== */
+(function(){
+  const c=document.getElementById('sky'), x=c.getContext('2d');
+  let W,H,stars=[],sh=[],t=0;
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function size(){const d=Math.min(devicePixelRatio||1,2);W=c.clientWidth;H=c.clientHeight;c.width=W*d;c.height=H*d;x.setTransform(d,0,0,d,0,0);
+    stars=[];const n=Math.round(W*H/6500);
+    for(let i=0;i<n;i++)stars.push({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.3+.2,p:Math.random()*6});}
+  function draw(){x.clearRect(0,0,W,H);
+    stars.forEach(s=>{x.globalAlpha=.3+.4*Math.sin(t*.02+s.p);x.fillStyle='#fff';x.beginPath();x.arc(s.x,s.y,s.r,0,6.283);x.fill();});
+    x.globalAlpha=1;
+    for(let i=sh.length-1;i>=0;i--){const s=sh[i];s.x+=s.vx;s.y+=s.vy;s.l--;
+      const g=x.createLinearGradient(s.x,s.y,s.x-s.vx*12,s.y-s.vy*12);g.addColorStop(0,'rgba(255,255,255,.9)');g.addColorStop(1,'rgba(255,255,255,0)');
+      x.strokeStyle=g;x.lineWidth=1.6;x.beginPath();x.moveTo(s.x,s.y);x.lineTo(s.x-s.vx*12,s.y-s.vy*12);x.stroke();if(s.l<=0)sh.splice(i,1);}}
+  function loop(){t++;if(Math.random()<.006)sh.push({x:Math.random()*W,y:Math.random()*H*.5,vx:7+Math.random()*4,vy:3+Math.random()*3,l:55});draw();requestAnimationFrame(loop);}
+  size();addEventListener('resize',size);if(reduce)draw();else loop();
+})();
+
+/* ===== SCROLL PROGRESS + NAV ===== */
+(function(){
+  const bar=document.querySelector('.scrollbar i');
+  const nav=document.getElementById('nav');
+  const links=[...document.querySelectorAll('#links a')];
+  const sections=['home','galaksi','blog','about','contact'].map(id=>document.getElementById(id)).filter(Boolean);
+  function onScroll(){
+    const h=document.documentElement.scrollHeight-innerHeight;
+    const p=h>0?scrollY/h:0;
+    bar.style.width=(p*100)+'%';
+    nav.classList.toggle('scrolled',scrollY>20);
+    let current='home';
+    const mid=scrollY+innerHeight*.35;
+    for(const s of sections){if(s.offsetTop<=mid)current=s.id;}
+    links.forEach(a=>{const href=a.getAttribute('href');
+      if(!href||href[0]!=='#')return;
+      a.classList.toggle('active',href==='#'+current&&!a.classList.contains('cta'));});
+  }
+  addEventListener('scroll',onScroll,{passive:true});
+  onScroll();
+})();
+
+/* ===== MOBILE MENU ===== */
+(function(){
+  const nav=document.getElementById('nav'),btn=document.getElementById('menuBtn');
+  btn.addEventListener('click',()=>{
+    const open=nav.classList.toggle('open');
+    btn.setAttribute('aria-expanded',open);
+  });
+  document.querySelectorAll('#links a').forEach(a=>a.addEventListener('click',()=>{
+    nav.classList.remove('open');btn.setAttribute('aria-expanded','false');
+  }));
+})();
+
+/* ===== MARQUEE: duplicate cards for seamless loop ===== */
+(function(){
+  const track=document.getElementById('marqueeTrack');
+  if(!track)return;
+  track.innerHTML+=track.innerHTML;
+})();
+
+/* ===== GALAKSİ: descent ===== */
+(function(){
+  const sec=document.getElementById('galaksi');
+  if(!sec)return;
+  const planets=[...sec.querySelectorAll('.p-item')];
+  const axisLine=document.getElementById('axisLine');
+  let top=0,range=1,ticking=false;
+
+  function easeOutBack(x){
+    const c1=1.2, c3=c1+1;
+    return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2);
+  }
+
+  function measure(){
+    const rect=sec.getBoundingClientRect();
+    top=rect.top+scrollY;
+    range=Math.max(1,sec.offsetHeight-innerHeight);
+  }
+
+  function update(){
+    ticking=false;
+    const p=Math.max(0,Math.min(1,(scrollY-top)/range));
+    // reveal axis line
+    if(axisLine)axisLine.style.clipPath=`inset(0 0 ${(1-p)*100}% 0)`;
+    // stagger planets
+    const n=planets.length;
+    planets.forEach((pl,i)=>{
+      const start=(i/n)*0.7;
+      const end=start+0.25;
+      const local=Math.max(0,Math.min(1,(p-start)/(end-start)));
+      const eased=easeOutBack(local);
+      const y=-70*(1-eased);
+      const scale=.4+eased*.6;
+      const opacity=Math.min(1,local*2);
+      pl.style.transform=`translateY(${y}vh) scale(${scale})`;
+      pl.style.opacity=opacity;
+      pl.classList.toggle('landed',local>0.85);
+    });
+  }
+
+  addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(update);}},{passive:true});
+  addEventListener('resize',measure);
+  addEventListener('load',measure);
+  measure();update();
+})();
+
+/* ===== BLOG: horizontal stations ===== */
+(function(){
+  const sec=document.getElementById('blog');
+  if(!sec)return;
+  const track=document.getElementById('blogTrack');
+  const stations=[...sec.querySelectorAll('.station')];
+  const bar=document.getElementById('blogBar');
+  let top=0,range=1,maxX=0,ticking=false;
+
+  function measure(){
+    const rect=sec.getBoundingClientRect();
+    top=rect.top+scrollY;
+    range=Math.max(1,sec.offsetHeight-innerHeight);
+    maxX=Math.max(0,track.scrollWidth-innerWidth);
+  }
+
+  function update(){
+    ticking=false;
+    const p=Math.max(0,Math.min(1,(scrollY-top)/range));
+    track.style.transform=`translateX(${-p*maxX}px)`;
+    if(bar)bar.style.transform=`scaleX(${p})`;
+    // mark centered stations
+    stations.forEach(st=>{
+      const r=st.getBoundingClientRect();
+      const cx=r.left+r.width/2;
+      const dist=Math.abs(cx-innerWidth/2);
+      st.classList.toggle('in',dist<innerWidth*.4);
+    });
+  }
+
+  addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(update);}},{passive:true});
+  addEventListener('resize',measure);
+  addEventListener('load',measure);
+  measure();update();
+})();
+
+/* ===== REVEAL ON SCROLL ===== */
+(function(){
+  const els=document.querySelectorAll('.reveal');
+  if(!('IntersectionObserver'in window)){els.forEach(e=>e.classList.add('in'));return;}
+  const io=new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});
+  },{threshold:.12,rootMargin:'0px 0px -40px 0px'});
+  els.forEach(e=>io.observe(e));
+})();
+
+/* ===== FORM ===== */
+(function(){
+  const form=document.getElementById('cf');
+  const ok=document.getElementById('ok');
+  if(!form)return;
+  form.addEventListener('submit',(e)=>{
+    e.preventDefault();
+    const name=form.querySelector('#name'),mail=form.querySelector('#mail'),msg=form.querySelector('#msg');
+    if(!name.value.trim()||!mail.value.includes('@')||!msg.value.trim()){
+      form.querySelectorAll('input, textarea').forEach(el=>{el.style.borderColor=el.value?'':'rgba(255,120,120,.6)';});
+      return;
+    }
+    form.style.display='none';
+    ok.style.display='block';
+    ok.textContent='✦ Teşekkürler '+name.value.split(' ')[0]+', mesajın alındı!';
+  });
+})();
+</script>
+</body>
+</html>
